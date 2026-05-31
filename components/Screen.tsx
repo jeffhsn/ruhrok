@@ -43,6 +43,9 @@ export function useTheme(): Theme {
   return useColorScheme() === "dark" ? palette.dark : palette.light;
 }
 
+/** True inside an app sub-screen (back/close header); used to drop the grey section gaps. */
+const InAppContext = React.createContext(false);
+
 export const swatches = ["#2f6df0", "#6c5ce7", "#12b5c9", "#f59f00", "#e64980", "#3b5bdb", "#0fa3a3", "#e8590c"];
 export function swatch(i: number) {
   return swatches[i % swatches.length];
@@ -78,6 +81,7 @@ export function Screen({ title, subtitle, onBack, onClose, action, notifications
     </>
   );
   return (
+    <InAppContext.Provider value={!!(onBack || onClose)}>
     <SafeAreaView edges={["top"]} style={[ss.container, { backgroundColor: c.bg }]}>
       <View style={ss.header}>
         {onBack || onClose ? (
@@ -110,15 +114,17 @@ export function Screen({ title, subtitle, onBack, onClose, action, notifications
         {children}
       </ScrollView>
     </SafeAreaView>
+    </InAppContext.Provider>
   );
 }
 
 /** Large bold section headline, preceded by a grey gap that separates content sections. */
 export function SectionHeader({ children, style }: { children: React.ReactNode; style?: TextStyle }) {
   const c = useTheme();
+  const inApp = React.useContext(InAppContext);
   return (
     <>
-      <View style={[ss.sectionGap, { backgroundColor: c.groupGap }]} />
+      {inApp ? null : <View style={[ss.sectionGap, { backgroundColor: c.groupGap }]} />}
       <Text style={[ss.sectionHeader, { color: c.text }, style]}>{children}</Text>
     </>
   );

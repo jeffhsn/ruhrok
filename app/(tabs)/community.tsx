@@ -5,6 +5,7 @@ import {
   Music, Palette, GraduationCap, Leaf, Dog, Church,
   Beer, Coffee, Activity, Accessibility, Vote, Theater, Tent,
   Car, BedDouble, ArrowLeftRight, BookOpen, Gamepad2, UserPlus, HandCoins, Siren, TramFront, Trees,
+  Speech, Armchair, Route, Flag, PackageSearch,
   Footprints, Dices, ShoppingBasket, Bike, MapPin, ChevronRight, type LucideIcon,
 } from "lucide-react-native";
 import { Cell, Grid, GridItem, Screen, Section, SectionHeader, Tag, useTheme } from "@/components/Screen";
@@ -17,7 +18,7 @@ const categories: GridItem[] = [
   { label: "Nachbarschaft", Icon: HandHeart },
   { label: "Sport-Buddy", Icon: Dumbbell },
   { label: "Freunde finden", Icon: UserPlus },
-  { label: "Tandem", Icon: Languages },
+  { label: "Tandem", Icon: Speech },
   { label: "Ehrenamt", Icon: HeartHandshake },
   { label: "Ausgehen", Icon: PartyPopper },
   { label: "Vereine", Icon: Trophy },
@@ -31,12 +32,12 @@ const categories: GridItem[] = [
   { label: "Sport", Icon: Activity },
   { label: "Uni & Studis", Icon: GraduationCap },
   { label: "Senioren", Icon: Accessibility },
-  { label: "Couchsurfing", Icon: BedDouble },
+  { label: "Couchsurfing", Icon: Armchair },
   { label: "Skill-Tausch", Icon: ArrowLeftRight },
   { label: "Stammtisch", Icon: Beer },
   { label: "Sprachcafé", Icon: Coffee },
   { label: "Verschenken", Icon: Gift },
-  { label: "Haustiere", Icon: Dog },
+  { label: "Tier-Treffen", Icon: Dog },
   { label: "Umwelt", Icon: Leaf },
   { label: "Stadtgarten", Icon: Trees },
   { label: "Camping", Icon: Tent },
@@ -44,8 +45,10 @@ const categories: GridItem[] = [
   { label: "Initiativen", Icon: Megaphone },
   { label: "Politik", Icon: Vote },
   { label: "Warnungen", Icon: Siren },
-  { label: "Pendler", Icon: TramFront },
+  { label: "Pendler", Icon: Route },
   { label: "Glaube", Icon: Church },
+  { label: "Demos", Icon: Flag },
+  { label: "Fundbüro", Icon: PackageSearch },
 ];
 
 type Event = { title: string; meta: string; live?: boolean; Icon: LucideIcon };

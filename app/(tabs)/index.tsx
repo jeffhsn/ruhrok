@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import {
   MessageSquarePlus, Inbox, Hash, MessagesSquare, Star, BellOff, Archive, Trash2,
   UsersRound, Images, Languages, Mic, CircleDashed, Phone, Video, Banknote,
-  MapPin, ListChecks, StickyNote, Bot, CalendarClock, Pin, Radio,
+  MapPin, ListChecks, StickyNote, Bot, AlarmClock, Pin, Radio, FilePen, SendHorizontal, Boxes,
   Lightbulb, Users, TramFront, HandHeart, Megaphone, Newspaper, ShoppingBag, type LucideIcon,
 } from "lucide-react-native";
 import { Cell, Grid, GridItem, Screen, Section, SectionHeader, useTheme } from "@/components/Screen";
@@ -23,10 +23,13 @@ const tools: GridItem[] = [
   { label: "Videoanruf", Icon: Video },
   { label: "Umfragen", Icon: ListChecks },
   { label: "Notizen", Icon: StickyNote },
-  { label: "Erinnerungen", Icon: CalendarClock },
+  { label: "Erinnerungen", Icon: AlarmClock },
   { label: "Assistent", Icon: Bot },
   { label: "Stadt-News", Icon: Newspaper },
   { label: "Broadcast", Icon: Radio },
+  { label: "Communities", Icon: Boxes },
+  { label: "Entwürfe", Icon: FilePen },
+  { label: "Geplant", Icon: SendHorizontal },
   { label: "Angepinnt", Icon: Pin },
   { label: "Favoriten", Icon: Star },
   { label: "Medien", Icon: Images },
